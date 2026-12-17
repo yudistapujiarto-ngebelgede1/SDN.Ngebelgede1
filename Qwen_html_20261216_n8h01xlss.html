@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SD Negeri Ngebelgede 1 — Sekolah Aman, Cerdas & Berkarakter</title>
+<meta name="description" content="Website resmi SD Negeri Ngebelgede 1, Ngaglik, Sleman. Terwujudnya Generasi Cerdas, Terampil, Berkarakter, Bernalar Kritis yang Berdasarkan Imtaq dan Budaya Bangsa.">
+
+<!-- ✏️ EDIT DI SINI: Ganti font/link di bawah jika perlu. Font Poppins mirip template contoh. -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   WARNA UTAMA — ✏️ EDIT DI SINI untuk ganti tema warna
+   ============================================================ */
+:root{
+  --hijau      : #2f9e6e;   /* hijau header/topbar */
+  --hijau-tua  : #0f4d38;   /* hijau gelap band statistik & footer */
+  --oranye     : #f7a11b;   /* warna tombol/aksen */
+  --teks       : #37404a;
+  --teks-muda  : #6b7785;
+  --abu-bg     : #f4f8f6;
+  --putih      : #ffffff;
+  --radius     : 16px;
+  --shadow     : 0 10px 30px rgba(15,77,56,.10);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html{scroll-behavior:smooth}
+body{color:var(--teks);background:var(--putih);line-height:1.7}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.container{width:min(1140px,92%);margin:0 auto}
+section{padding:80px 0}
+
+/* ---------- TOP BAR ---------- */
+.topbar{background:var(--hijau);color:#fff;font-size:.85rem;padding:8px 0}
+.topbar .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.topbar span{margin-right:18px}
+.topbar .sosial a{margin-left:10px;opacity:.9}
+.topbar .sosial a:hover{opacity:1}
+
+/* ---------- NAVBAR ---------- */
+header{position:sticky;top:0;z-index:99;background:#fff;box-shadow:0 2px 15px rgba(0,0,0,.08)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;color:var(--hijau)}
+.logo .logo-box{width:44px;height:44px;background:var(--hijau);color:#fff;border-radius:12px;display:grid;place-items:center;font-size:1.3rem}
+.logo small{display:block;font-size:.62rem;color:var(--teks-muda);font-weight:500;letter-spacing:1px}
+.menu{display:flex;gap:26px;list-style:none}
+.menu a{font-weight:500;font-size:.92rem;color:var(--teks);transition:.3s}
+.menu a:hover{color:var(--hijau)}
+.btn{display:inline-block;padding:12px 26px;border-radius:30px;font-weight:600;font-size:.9rem;transition:.3s;cursor:pointer;border:none}
+.btn-oranye{background:var(--oranye);color:#fff}
+.btn-oranye:hover{background:#e08f0a}
+.btn-hijau{background:var(--hijau);color:#fff}
+.btn-hijau:hover{background:#25805a}
+.btn-outline{border:2px solid #fff;color:#fff}
+.hamburger{display:none;font-size:1.6rem;background:none;border:none;color:var(--hijau);cursor:pointer}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;color:#fff;text-align:center;padding:110px 0 160px;
+  /* ✏️ EDIT DI SINI: ganti URL gambar latar dengan foto sekolah Anda */
+  background:linear-gradient(rgba(15,77,56,.78),rgba(15,77,56,.78)),
+  url('https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1600&q=60') center/cover;
+}
+.hero .sapa{color:var(--oranye);font-weight:600;letter-spacing:3px;font-size:.85rem;text-transform:uppercase}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:800;margin:14px auto;max-width:820px;line-height:1.25}
+.hero h1 em{color:var(--oranye);font-style:normal}
+.hero p{max-width:640px;margin:0 auto 30px;opacity:.9;font-size:1rem}
+.hero .aksi{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- KARTU FITUR (menumpuk di bawah hero, seperti contoh) ---------- */
+.fitur{margin-top:-90px;position:relative;z-index:5}
+.fitur-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.kartu-fitur{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:30px 24px;transition:.3s;border-top:4px solid transparent}
+.kartu-fitur:hover{transform:translateY(-8px);border-top-color:var(--oranye)}
+.kartu-fitur .angka{float:right;color:#e3ece8;font-weight:800;font-size:1.6rem}
+.kartu-fitur .ikon{width:58px;height:58px;border-radius:50%;background:var(--hijau);color:#fff;display:grid;place-items:center;font-size:1.5rem;margin-bottom:16px}
+.kartu-fitur h3{font-size:1.05rem;margin-bottom:8px}
+.kartu-fitur p{font-size:.85rem;color:var(--teks-muda)}
+
+/* ---------- JUDUL SECTION ---------- */
+.judul{text-align:center;max-width:640px;margin:0 auto 50px}
+.judul .label{color:var(--oranye);font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:.8rem}
+.judul h2{font-size:2rem;font-weight:800;margin:8px 0}
+.judul h2 em{color:var(--oranye);font-style:normal}
+.judul p{color:var(--teks-muda);font-size:.92rem}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.foto-about{position:relative}
+.foto-about .utama{width:80%;border-radius:20px;box-shadow:var(--shadow)}
+.foto-about .kecil{position:absolute;right:0;bottom:-30px;width:48%;border-radius:20px;border:6px solid #fff;box-shadow:var(--shadow)}
+.badge-tahun{position:absolute;left:-10px;top:-10px;background:var(--oranye);color:#fff;border-radius:16px;padding:14px 18px;text-align:center;font-weight:700;box-shadow:var(--shadow)}
+.badge-tahun span{display:block;font-size:1.4rem}
+.about-text .label{color:var(--oranye);font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:.8rem}
+.about-text h2{font-size:1.9rem;font-weight:800;margin:8px 0 18px}
+.about-text h2 em{color:var(--hijau);font-style:normal}
+.about-text p{color:var(--teks-muda);font-size:.92rem;margin-bottom:16px}
+.checklist{list-style:none;margin-bottom:24px}
+.checklist li{padding:6px 0;font-size:.92rem}
+.checklist li::before{content:"✔";color:var(--oranye);font-weight:700;margin-right:10px}
+.kontak-cepat{display:flex;align-items:center;gap:14px;margin-top:26px}
+.kontak-cepat .telp-ikon{width:54px;height:54px;border-radius:50%;background:var(--hijau);color:#fff;display:grid;place-items:center;font-size:1.3rem}
+.kontak-cepat small{color:var(--teks-muda)}
+.kontak-cepat strong{font-size:1.1rem;color:var(--hijau)}
+
+/* ---------- STATISTIK ---------- */
+.statistik{background:linear-gradient(rgba(15,77,56,.92),rgba(15,77,56,.92)),
+  url('https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=1600&q=60') center/cover;color:#fff;padding:70px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat-item .ikon{font-size:2rem;background:var(--oranye);width:70px;height:70px;border-radius:50%;display:grid;place-items:center;margin:0 auto 14px}
+.stat-item .nilai{font-size:2.4rem;font-weight:800}
+.stat-item .label{opacity:.85;font-size:.9rem}
+
+/* ---------- KURIKULUM ---------- */
+.kur-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.kur-kartu{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:.3s}
+.kur-kartu:hover{transform:translateY(-6px)}
+.kur-kartu .atas{background:var(--hijau);color:#fff;padding:22px;text-align:center}
+.kur-kartu .atas h3{font-size:1.15rem}
+.kur-kartu .atas small{opacity:.85}
+.kur-kartu ul{list-style:none;padding:22px 26px}
+.kur-kartu ul li{padding:7px 0;border-bottom:1px dashed #e4e9e7;font-size:.88rem}
+.kur-kartu ul li:last-child{border:none}
+.kur-kartu ul li::before{content:"📚 ";font-size:.8rem}
+.kur-kartu .bawah{padding:0 26px 24px;font-size:.8rem;color:var(--teks-muda)}
+
+/* ---------- VISI MISI ---------- */
+.visimisi{background:var(--abu-bg)}
+.visi-box{background:var(--hijau-tua);color:#fff;border-radius:20px;padding:44px;text-align:center;max-width:860px;margin:0 auto 46px;position:relative}
+.visi-box::before{content:"“";position:absolute;top:-10px;left:24px;font-size:6rem;color:var(--oranye);opacity:.6}
+.visi-box h3{color:var(--oranye);letter-spacing:2px;font-size:.85rem;text-transform:uppercase;margin-bottom:12px}
+.visi-box p{font-size:1.25rem;font-weight:600;line-height:1.6}
+.misi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.misi-kartu{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);font-size:.88rem}
+.misi-kartu .no{width:40px;height:40px;border-radius:12px;background:var(--oranye);color:#fff;font-weight:700;display:grid;place-items:center;margin-bottom:14px}
+
+/* ---------- PROGRAM UNGGULAN ---------- */
+.prog-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.prog-kartu{background:#fff;border:1px solid #eef2f0;border-radius:var(--radius);padding:28px 22px;text-align:center;transition:.3s}
+.prog-kartu:hover{box-shadow:var(--shadow);transform:translateY(-6px);border-color:var(--oranye)}
+.prog-kartu .ikon{font-size:2.2rem;margin-bottom:12px}
+.prog-kartu h3{font-size:.98rem;margin-bottom:8px}
+.prog-kartu p{font-size:.8rem;color:var(--teks-muda)}
+
+/* ---------- EKSTRAKURIKULER ---------- */
+.ekskul{background:var(--abu-bg)}
+.ekskul-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.ekskul-kartu{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.3s}
+.ekskul-kartu:hover{transform:translateY(-6px)}
+.ekskul-kartu .foto{height:150px;background:var(--hijau);display:grid;place-items:center;font-size:3rem;color:#fff}
+.ekskul-kartu .isi{padding:20px}
+.ekskul-kartu h3{font-size:.98rem;margin-bottom:6px}
+.ekskul-kartu .hari{display:inline-block;background:#fdf3e0;color:#b97706;font-size:.72rem;font-weight:600;padding:4px 12px;border-radius:20px;margin-bottom:8px}
+.ekskul-kartu p{font-size:.8rem;color:var(--teks-muda)}
+
+/* ---------- GALERI ---------- */
+.galeri-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.galeri-item{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.galeri-item img{height:230px;width:100%;object-fit:cover;transition:.4s}
+.galeri-item:hover img{transform:scale(1.07)}
+.galeri-item .caption{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(15,77,56,.9));color:#fff;padding:30px 18px 14px;font-size:.85rem;font-weight:600}
+
+/* ---------- CTA ---------- */
+.cta{background:linear-gradient(90deg,var(--hijau) 0%,var(--hijau-tua) 100%);color:#fff;text-align:center;padding:70px 0}
+.cta h2{font-size:1.9rem;font-weight:800;margin-bottom:12px}
+.cta h2 em{color:var(--oranye);font-style:normal}
+.cta p{max-width:600px;margin:0 auto 26px;opacity:.9;font-size:.95rem}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--hijau-tua);color:#cfe3da;padding:70px 0 0;font-size:.88rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:50px}
+.foot-grid h4{color:#fff;font-size:1.05rem;margin-bottom:18px}
+.foot-grid .logo{color:#fff;margin-bottom:14px}
+.foot-grid ul{list-style:none}
+.foot-grid ul li{padding:6px 0}
+.foot-grid ul li a:hover{color:var(--oranye)}
+.foot-grid .kontak li{display:flex;gap:10px;padding:8px 0}
+.foot-bawah{border-top:1px solid rgba(255,255,255,.15);padding:18px 0;text-align:center;font-size:.8rem}
+.foot-bawah span{color:var(--oranye)}
+
+/* ---------- WHATSAPP MELAYANG ---------- */
+.wa-float{position:fixed;bottom:24px;right:24px;width:56px;height:56px;background:#25d366;color:#fff;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:99;transition:.3s}
+.wa-float:hover{transform:scale(1.1)}
+
+/* ---------- ANIMASI MUNCUL ---------- */
+.reveal{opacity:0;transform:translateY(30px);transition:.7s ease}
+.reveal.muncul{opacity:1;transform:none}
+
+/* ---------- RESPONSIF ---------- */
+@media(max-width:992px){
+  .fitur-grid,.stat-grid,.prog-grid,.ekskul-grid{grid-template-columns:repeat(2,1fr)}
+  .kur-grid,.misi-grid,.galeri-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .about-grid{grid-template-columns:1fr;gap:70px}
+}
+@media(max-width:640px){
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:20px 6%;gap:14px;box-shadow:0 10px 20px rgba(0,0,0,.1)}
+  .menu.aktif{display:flex}
+  .hamburger{display:block}
+  .nav-cta{display:none}
+  .fitur-grid,.stat-grid,.prog-grid,.ekskul-grid,.kur-grid,.misi-grid,.galeri-grid,.foot-grid{grid-template-columns:1fr}
+  .hero{padding:80px 0 140px}
+  .topbar .container{justify-content:center;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<!-- ✏️ EDIT DI SINI: alamat, telepon, email, dan link sosial media sekolah -->
+<div class="topbar">
+  <div class="container">
+    <div>
+      <span>📍 Ngalangan, Sardonoharjo, Ngaglik, Sleman, DIY 55581</span>
+      <span>📞 (0274) 000-0000</span>
+      <span>✉️ sdnngebelgede1@gmail.com</span>
+    </div>
+    <div class="sosial">
+      <a href="#">f</a><a href="#">📷</a><a href="#">▶</a><a href="#">🐦</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= NAVBAR ================= -->
+<header>
+  <nav class="container">
+    <a href="#beranda" class="logo">
+      <!-- ✏️ EDIT DI SINI: ganti emoji 🏫 dengan logo sekolah (tag <img src="logo.png">) -->
+      <div class="logo-box">🏫</div>
+      <div>SDN Ngebelgede 1<small>SANGESTU SAE • AKREDITASI A</small></div>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#tentang">Profil</a></li>
+      <li><a href="#kurikulum">Kurikulum</a></li>
+      <li><a href="#visimisi">Visi & Misi</a></li>
+      <li><a href="#program">Program</a></li>
+      <li><a href="#ekskul">Ekstrakurikuler</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+    <a href="#kontak" class="btn btn-oranye nav-cta">PPDB 2026/2027</a>
+    <button class="hamburger" onclick="toggleMenu()">☰</button>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="beranda">
+  <div class="container">
+    <div class="sapa">✦ Selamat Datang di SD Negeri Ngebelgede 1 ✦</div>
+    <h1>Mulai Masa Depan <em>Cerdas, Berkarakter</em> & Cerah Putra-Putri Bangsa</h1>
+    <p>Sekolah tertua di Kapanewon Ngaglik dengan akreditasi A, membimbing 113 murid menjadi generasi yang Cerdas, Terampil, Berkarakter, dan Bernalar Kritis berdasarkan Imtaq serta Budaya Bangsa.</p>
+    <div class="aksi">
+      <a href="#tentang" class="btn btn-oranye">Tentang Kami</a>
+      <a href="#kurikulum" class="btn btn-outline">Lihat Kurikulum ▸</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4 KARTU FITUR ================= -->
+<div class="fitur">
+  <div class="container">
+    <div class="fitur-grid">
+      <div class="kartu-fitur reveal"><span class="angka">01</span><div class="ikon">🎓</div><h3>Akreditasi A</h3><p>Terakreditasi A (2019) — bukti komitmen mutu pendidikan yang terjaga dan berkelanjutan.</p></div>
+      <div class="kartu-fitur reveal"><span class="angka">02</span><div class="ikon">👩‍🏫</div><h3>Guru Kompeten</h3><p>Pendidik kompeten dalam pembelajaran aktif, berbasis projek, dan pemanfaatan teknologi digital.</p></div>
+      <div class="kartu-fitur reveal"><span class="angka">03</span><div class="ikon">📚</div><h3>Sarana Lengkap</h3><p>6 ruang kelas ber-proyektor, lab komputer, perpustakaan, UKS, dan mushola yang nyaman.</p></div>
+      <div class="kartu-fitur reveal"><span class="angka">04</span><div class="ikon">🛡️</div><h3>Sekolah Aman</h3><p>Branding <b>SANGESTU SAE</b> — Sekolah Aman, nyaman, ramah anak, dan bebas perundungan.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TENTANG ================= -->
+<section id="tentang">
+  <div class="container about-grid">
+    <div class="foto-about reveal">
+      <!-- ✏️ EDIT DI SINI: ganti kedua URL gambar dengan foto gedung & kegiatan sekolah -->
+      <img class="utama" src="https://images.unsplash.com/photo-1580582932707-4f7c69499ea4?auto=format&fit=crop&w=800&q=60" alt="Kegiatan belajar SDN Ngebelgede 1">
+      <img class="kecil" src="https://images.unsplash.com/photo-1503676260728-1c00271c6bd8?auto=format&fit=crop&w=600&q=60" alt="Murid SDN Ngebelgede 1">
+      <div class="badge-tahun"><span>A</span>Akreditasi</div>
+    </div>
+    <div class="about-text reveal">
+      <div class="label">✦ Tentang Kami</div>
+      <h2>Sistem Pendidikan yang <em>Menginspirasi</em> Lebih dari Sekadar Belajar</h2>
+      <p>SD Negeri Ngebelgede 1 adalah sekolah tertua di Kapanewon Ngaglik, berdiri di atas tanah seluas 2.000 m² di Ngalangan, Sardonoharjo. Kami melayani pendidikan berkualitas tanpa membebani masyarakat, membekali murid dengan kompetensi abad ke-21 serta ciri khas dan potensi lokal Yogyakarta.</p>
+      <ul class="checklist">
+        <li>113 murid aktif (64 laki-laki & 49 perempuan) dalam 6 rombongan belajar</li>
+        <li>Kurikulum berbasis mata pelajaran Fase A, B, dan C</li>
+        <li>Muatan lokal wajib Bahasa Jawa sesuai Pergub DIY No. 64/2013</li>
+        <li>19 program pembiasaan & diversifikasi karakter</li>
+        <li>Kemitraan dengan Puskesmas, Perpustakaan Daerah, Polsek, Koramil, BPBD & Pramuka Sleman</li>
+      </ul>
+      <a href="#kontak" class="btn btn-hijau">Pelajari Lebih Lanjut</a>
+      <div class="kontak-cepat">
+        <div class="telp-ikon">📞</div>
+        <div>
+          <!-- ✏️ EDIT DI SINI: nomor telepon/WA sekolah -->
+          <small>Butuh Informasi?</small><br>
+          <strong>(0274) 000-0000</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATISTIK ================= -->
+<section class="statistik">
+  <div class="container stat-grid">
+    <div class="stat-item reveal"><div class="ikon">🧒</div><div class="nilai" data-target="113">0</div><div class="label">+ Murid Aktif</div></div>
+    <div class="stat-item reveal"><div class="ikon">👨‍🏫</div><div class="nilai" data-target="11">0</div><div class="label">Guru & Tendik</div></div>
+    <div class="stat-item reveal"><div class="ikon">🎪</div><div class="nilai" data-target="7">0</div><div class="label">+ Ekstrakurikuler</div></div>
+    <div class="stat-item reveal"><div class="ikon">🌟</div><div class="nilai" data-target="19">0</div><div class="label">+ Program Pembiasaan</div></div>
+  </div>
+</section>
+
+<!-- ================= KURIKULUM ================= -->
+<section id="kurikulum">
+  <div class="container">
+    <div class="judul reveal">
+      <div class="label">✦ Kurikulum 2026/2027</div>
+      <h2>Pengorganisasian <em>Pembelajaran</em></h2>
+      <p>Pendekatan mata pelajaran dengan pembagian fase, termasuk muatan lokal Bahasa Jawa dan Bahasa Inggris.</p>
+    </div>
+    <div class="kur-grid">
+      <div class="kur-kartu reveal">
+        <div class="atas"><h3>Fase A — Kelas I & II</h3><small>32–34 JP / minggu</small></div>
+        <ul>
+          <li>Pendidikan Agama & Budi Pekerti</li>
+          <li>Pendidikan Pancasila</li>
+          <li>Bahasa Indonesia</li>
+          <li>Matematika</li>
+          <li>PJOK & Seni Rupa</li>
+          <li>Mulok Bahasa Jawa</li>
+        </ul>
+        <div class="bawah">Kokurikuler: <b>Hidup Bersih & Sehat</b> (Sem. 1) dan <b>Gemar Membaca</b> (Sem. 2)</div>
+      </div>
+      <div class="kur-kartu reveal">
+        <div class="atas"><h3>Fase B — Kelas III & IV</h3><small>40 JP / minggu</small></div>
+        <ul>
+          <li>Pendidikan Agama & Pancasila</li>
+          <li>Bahasa Indonesia & Matematika</li>
+          <li>IPAS (Ilmu Pengetahuan Alam & Sosial)</li>
+          <li>PJOK, Seni Rupa & Bahasa Inggris</li>
+          <li>Mulok Bahasa Jawa</li>
+        </ul>
+        <div class="bawah">Kokurikuler: <b>Aku Cinta Lingkungan</b> & <b>Kewirausahaan Cilik</b></div>
+      </div>
+      <div class="kur-kartu reveal">
+        <div class="atas"><h3>Fase C — Kelas V & VI</h3><small>40 JP / minggu</small></div>
+        <ul>
+          <li>Semua mapel wajib Fase B</li>
+          <li>Modul Ajar berbasis STEAM & PjBL</li>
+          <li>Asesmen diagnostik, formatif & sumatif</li>
+          <li>KKTP dengan interval nilai & rubrik</li>
+        </ul>
+        <div class="bawah">Kokurikuler: <b>Literasi & Jurnalistik Cilik</b> & <b>Proyek Kewirausahaan</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VISI MISI ================= -->
+<section class="visimisi" id="visimisi">
+  <div class="container">
+    <div class="judul reveal">
+      <div class="label">✦ Arah Sekolah</div>
+      <h2>Visi & <em>Misi</em> Sekolah</h2>
+    </div>
+    <div class="visi-box reveal">
+      <h3>Visi Sekolah</h3>
+      <p>“Terwujudnya Generasi Cerdas, Terampil, Berkarakter, Bernalar Kritis yang Berdasarkan Imtaq dan Budaya Bangsa”</p>
+    </div>
+    <div class="misi-grid">
+      <div class="misi-kartu reveal"><div class="no">1</div>Meningkatkan kecerdasan murid melalui pembelajaran aktif, kreatif, efektif, dan menyenangkan serta menumbuhkan budaya literasi, numerasi, dan teknologi digital.</div>
+      <div class="misi-kartu reveal"><div class="no">2</div>Mengembangkan keterampilan murid sesuai potensi, minat, dan bakat melalui kegiatan intrakurikuler, kokurikuler, dan ekstrakurikuler yang inovatif.</div>
+      <div class="misi-kartu reveal"><div class="no">3</div>Menanamkan karakter jujur, disiplin, tanggung jawab, peduli, sopan santun, toleransi, dan gotong royong.</div>
+      <div class="misi-kartu reveal"><div class="no">4</div>Menumbuhkan kemampuan bernalar kritis melalui pembelajaran berbasis masalah, diskusi, dan penelitian sederhana.</div>
+      <div class="misi-kartu reveal"><div class="no">5</div>Membentuk pribadi religius dan berbudaya: mencintai, melestarikan, dan mengembangkan budaya bangsa sebagai jati diri.</div>
+      <div class="misi-kartu reveal"><div class="no">★</div><b>Motto:</b> “Think Smart, Stay Adaptive, Be Excellent.” Nilai inti: SMART – ADAPTIVE – EXCELLENT.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROGRAM UNGGULAN ================= -->
+<section id="program">
+  <div class="container">
+    <div class="judul reveal">
+      <div class="label">✦ Diversifikasi & Pembiasaan</div>
+      <h2>Program <em>Unggulan</em> Sekolah</h2>
+      <p>19 program pembiasaan harian, mingguan, bulanan, dan tahunan yang membentuk karakter murid.</p>
+    </div>
+    <div class="prog-grid">
+      <div class="prog-kartu reveal"><div class="ikon">🕌</div><h3>Sleman Religius</h3><p>Hafalan surat pendek & membaca kitab setiap Selasa–Kamis, Pengajian Ahad Wage.</p></div>
+      <div class="prog-kartu reveal"><div class="ikon">🗓️</div><h3>7 Kebiasaan Anak Indonesia Hebat</h3><p>Senam pagi, ibadah berjamaah, tidur cepat, dan jurnal kebiasaan.</p></div>
+      <div class="prog-kartu reveal"><div class="ikon">🏥</div><h3>Gerakan Sekolah Sehat</h3><p>Jumat sehat & bersih, cek kuku-gigi-rambut, bekal sehat, cuci tangan massal.</p></div>
+      <div class="prog-kartu reveal"><div class="ikon">🎭</div><h3>Pendidikan Khas Kejogjaan</h3><p>Busana Jawa Kamis Pon, berbahasa Jawa, dan permainan tradisional.</p></div>
+      <div class="prog-kartu reveal"><div class="ikon">📖</div><h3>Senyum Literasi</h3><p>Pojok baca, 15 menit membaca, mading kelas, story telling, dan reward.</p></div>
+      <div class="prog-kartu reveal"><div class="ikon">🌋</div><h3>Pendidikan Aman Bencana</h3><p>Simulasi mitigasi Merapi & gempa bersama BPBD Sleman, jalur evakuasi.</p></div>
+      <div class="prog-kartu reveal"><div class="ikon">🤝</div><h3>Anti Bullying & Sekolah Damai</h3><p>Deklarasi anti bullying, sosialisasi bersama Polsek Ngaglik, budaya 5S.</p></div>
+      <div class="prog-kartu reveal"><div class="ikon">🌱</div><h3>Adiwiyata</h3><p>Gerakan “Semut” (sejenak memungut sampah), pilah sampah, Gerakan ASRI.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EKSTRAKURIKULER ================= -->
+<section class="ekskul" id="ekskul">
+  <div class="container">
+    <div class="judul reveal">
+      <div class="label">✦ Pengembangan Minat & Bakat</div>
+      <h2>Kegiatan <em>Ekstrakurikuler</em></h2>
+    </div>
+    <div class="ekskul-grid">
+      <div class="ekskul-kartu reveal"><div class="foto">⚜️</div><div class="isi"><span class="hari">Wajib • Jumat</span><h3>Pramuka</h3><p>Pembentukan kepribadian, kecakapan hidup, dan akhlak mulia. Pembimbing bersertifikat KMD.</p></div></div>
+      <div class="ekskul-kartu reveal"><div class="foto">📿</div><div class="isi"><span class="hari">Selasa</span><h3>BTA / TPA</h3><p>Baca Tulis Al-Quran, kaligrafi, hafalan surat pendek, dan praktik ibadah.</p></div></div>
+      <div class="ekskul-kartu reveal"><div class="foto">💻</div><div class="isi"><span class="hari">Rabu / Kamis</span><h3>TIK</h3><p>Mengoperasikan Microsoft Word, Excel, dan Paint untuk kelas IV–V.</p></div></div>
+      <div class="ekskul-kartu reveal"><div class="foto">💃</div><div class="isi"><span class="hari">Senin</span><h3>Seni Tari</h3><p>Tari tradisional dan modern: merancang pola gerak dan komposisi tari.</p></div></div>
+      <div class="ekskul-kartu reveal"><div class="foto">🎵</div><div class="isi"><span class="hari">Kamis</span><h3>Seni Musik Angklung</h3><p>Memahami dasar nada dan ansambel musik angklung.</p></div></div>
+      <div class="ekskul-kartu reveal"><div class="foto">🏐</div><div class="isi"><span class="hari">Selasa 15.00</span><h3>Bola Voli</h3><p>Teknik passing, service, dan spike bersama guru olahraga.</p></div></div>
+      <div class="ekskul-kartu reveal"><div class="foto">🔤</div><div class="isi"><span class="hari">Wajib Kelas I–II</span><h3>Bahasa Inggris</h3><p>Kosakata dan kemampuan dasar berbahasa Inggris.</p></div></div>
+      <div class="ekskul-kartu reveal"><div class="foto">🔢</div><div class="isi"><span class="hari">Pilihan</span><h3>Olimpiade</h3><p>Pembinaan olimpiade Matematika dan IPA untuk murid berprestasi.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERI ================= -->
+<section id="galeri">
+  <div class="container">
+    <div class="judul reveal">
+      <div class="label">✦ Dokumentasi</div>
+      <h2>Kegiatan <em>Sehari-hari</em> Kami</h2>
+    </div>
+    <div class="galeri-grid">
+      <!-- ✏️ EDIT DI SINI: ganti semua URL gambar dengan foto kegiatan asli sekolah -->
+      <div class="galeri-item reveal"><img src="https://images.unsplash.com/photo-1523050854058-8df9011091f4?auto=format&fit=crop&w=700&q=60" alt="Upacara"><div class="caption">🇮🇩 Upacara Bendera Mingguan</div></div>
+      <div class="galeri-item reveal"><img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?auto=format&fit=crop&w=700&q=60" alt="Belajar"><div class="caption">📚 Senyum Literasi & Pojok Baca</div></div>
+      <div class="galeri-item reveal"><img src="https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=700&q=60" alt="Olahraga"><div class="caption">🤸 Jumat Sehat & Senam Anak Hebat</div></div>
+      <div class="galeri-item reveal"><img src="https://images.unsplash.com/photo-1472141034663-fd6a567dc79b?auto=format&fit=crop&w=700&q=60" alt="Pramuka"><div class="caption">⚜️ Pesta Siaga & Kemah Pramuka</div></div>
+      <div class="galeri-item reveal"><img src="https://images.unsplash.com/photo-1516627145497-ae696fd13308?auto=format&fit=crop&w=700&q=60" alt="Seni"><div class="caption">🎭 Pentas Seni Tutup Tahun</div></div>
+      <div class="galeri-item reveal"><img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=700&q=60" alt="Baksos"><div class="caption">🤝 Indahnya Berbagi & Bakti Sosial</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta">
+  <div class="container reveal">
+    <h2>Bergabunglah Bersama <em>SANGESTU SAE</em>!</h2>
+    <p>PPDB 2026/2027 telah dibuka. Wujudkan anak yang Cerdas dalam Literasi, Terampil dalam Berkarya, Berkarakter dalam Bersikap, dan Berbudaya dalam Kehidupan.</p>
+    <a href="#kontak" class="btn btn-oranye">Daftar Sekarang</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER / KONTAK ================= -->
+<footer id="kontak">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="logo"><div class="logo-box">🏫</div><div>SDN Ngebelgede 1<small>NPSN 20401603</small></div></div>
+        <p>Sekolah tertua di Kapanewon Ngaglik dengan akreditasi A. Membentuk generasi cerdas, terampil, berkarakter, dan bernalar kritis berdasarkan Imtaq dan Budaya Bangsa.</p>
+      </div>
+      <div>
+        <h4>Tautan Cepat</h4>
+        <ul>
+          <li><a href="#tentang">Profil Sekolah</a></li>
+          <li><a href="#kurikulum">Kurikulum</a></li>
+          <li><a href="#visimisi">Visi & Misi</a></li>
+          <li><a href="#program">Program Unggulan</a></li>
+          <li><a href="#ekskul">Ekstrakurikuler</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Informasi</h4>
+        <ul>
+          <li>Akreditasi: <b>A / 2019</b></li>
+          <li>Tahun Ajaran: <b>2026/2027</b></li>
+          <li>Kepala Sekolah: <b>Yuyud Pujiarto, S.Pd. Kor</b></li>
+          <li>Dinas Pendidikan Kab. Sleman</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul class="kontak">
+          <!-- ✏️ EDIT DI SINI: data kontak resmi sekolah -->
+          <li>📍 Ngalangan, Sardonoharjo, Ngaglik, Sleman, DIY 55581</li>
+          <li>📞 (0274) 000-0000</li>
+          <li>✉️ sdnngebelgede1@gmail.com</li>
+          <li>🕐 Senin–Jumat, 07.00–13.30 WIB</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bawah">
+    © 2026 <span>SD Negeri Ngebelgede 1</span> — Dinas Pendidikan Kabupaten Sleman. Semua Hak Dilindungi.
+  </div>
+</footer>
+
+<!-- ✏️ EDIT DI SINI: ganti nomor WA dengan nomor sekolah/operator -->
+<a class="wa-float" href="https://wa.me/6281234567890" target="_blank" title="Chat WhatsApp Sekolah">💬</a>
+
+<script>
+/* ===== Menu mobile ===== */
+function toggleMenu(){document.getElementById('menu').classList.toggle('aktif');}
+
+/* ===== Animasi angka statistik ===== */
+const angka = document.querySelectorAll('.nilai');
+const io1 = new IntersectionObserver((entri)=>{
+  entri.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target, target=+el.dataset.target; let n=0;
+      const step=Math.max(1,Math.ceil(target/50));
+      const t=setInterval(()=>{n+=step; if(n>=target){n=target;clearInterval(t);} el.textContent=n;},40);
+      io1.unobserve(el);
+    }
+  });
+},{threshold:.5});
+angka.forEach(a=>io1.observe(a));
+
+/* ===== Animasi muncul saat scroll ===== */
+const io2 = new IntersectionObserver((entri)=>{
+  entri.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('muncul'); io2.unobserve(e.target);} });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io2.observe(el));
+</script>
+
+</body>
+</html>
