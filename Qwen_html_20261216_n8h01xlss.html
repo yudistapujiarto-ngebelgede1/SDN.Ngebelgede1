@@ -184,6 +184,22 @@ footer{background:var(--hijau-tua);color:#cfe3da;padding:70px 0 0;font-size:.88r
 .wa-float{position:fixed;bottom:24px;right:24px;width:56px;height:56px;background:#25d366;color:#fff;border-radius:50%;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:99;transition:.3s}
 .wa-float:hover{transform:scale(1.1)}
 
+/* ---------- EDITOR FOTO ---------- */
+.editor-foto-tombol{position:fixed;left:24px;bottom:24px;z-index:101;border:none;border-radius:30px;background:var(--hijau);color:#fff;padding:13px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+.editor-foto-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(15,77,56,.62);backdrop-filter:blur(4px)}
+.editor-foto-modal.buka{display:flex}
+.editor-foto-panel{width:min(520px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:20px;padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.editor-foto-atas{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.editor-foto-atas h2{font-size:1.25rem;color:var(--hijau)}
+.editor-foto-tutup{border:none;background:#eef3f0;color:var(--hijau);width:38px;height:38px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.editor-foto-form label{display:block;font-size:.82rem;font-weight:700;margin:12px 0 6px}
+.editor-foto-form select,.editor-foto-form input[type="text"],.editor-foto-form input[type="file"]{width:100%;border:1px solid #dce6e1;border-radius:10px;padding:11px 12px;background:#fff;color:var(--teks)}
+.editor-foto-pratinjau{display:none;width:100%;height:220px;margin-top:14px;border-radius:12px;object-fit:cover;background:#eef3f0}
+.editor-foto-pratinjau.tampil{display:block}
+.editor-foto-aksi{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.editor-foto-status{min-height:20px;margin-top:10px;font-size:.82rem;color:var(--hijau)}
+.editor-foto-reset{background:#eef3f0!important;color:var(--teks)!important}
+
 /* ---------- ANIMASI MUNCUL ---------- */
 .reveal{opacity:0;transform:translateY(30px);transition:.7s ease}
 .reveal.muncul{opacity:1;transform:none}
@@ -499,6 +515,40 @@ footer{background:var(--hijau-tua);color:#cfe3da;padding:70px 0 0;font-size:.88r
 <!-- ✏️ EDIT DI SINI: ganti nomor WA dengan nomor sekolah/operator -->
 <a class="wa-float" href="https://wa.me/6281234567890" target="_blank" title="Chat WhatsApp Sekolah">💬</a>
 
+<button class="editor-foto-tombol" id="bukaEditorFoto" type="button" aria-haspopup="dialog">✏️ Tambah Foto</button>
+
+<div class="editor-foto-modal" id="editorFotoModal" role="dialog" aria-modal="true" aria-labelledby="judulEditorFoto">
+  <div class="editor-foto-panel">
+    <div class="editor-foto-atas">
+      <h2 id="judulEditorFoto">Editor Foto</h2>
+      <button class="editor-foto-tutup" id="tutupEditorFoto" type="button" aria-label="Tutup editor">×</button>
+    </div>
+    <form class="editor-foto-form" id="formEditorFoto">
+      <label for="lokasiFoto">Tempat foto</label>
+      <select id="lokasiFoto">
+        <option value="hero">Gambar latar hero</option>
+        <option value="tentangUtama">Foto utama profil</option>
+        <option value="tentangKecil">Foto kecil profil</option>
+        <option value="galeri">Galeri kegiatan</option>
+      </select>
+
+      <label for="fileFoto">Pilih foto</label>
+      <input id="fileFoto" type="file" accept="image/jpeg,image/png,image/webp" required>
+
+      <label for="keteranganFoto">Keterangan foto</label>
+      <input id="keteranganFoto" type="text" maxlength="80" placeholder="Contoh: Upacara Bendera Mingguan">
+
+      <img class="editor-foto-pratinjau" id="pratinjauFoto" alt="Pratinjau foto yang dipilih">
+      <div class="editor-foto-status" id="statusEditorFoto" aria-live="polite"></div>
+
+      <div class="editor-foto-aksi">
+        <button class="btn editor-foto-reset" id="resetFoto" type="button">Kembalikan Foto</button>
+        <button class="btn btn-hijau" type="submit">Simpan Foto</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <script>
 /* ===== Menu mobile ===== */
 function toggleMenu(){document.getElementById('menu').classList.toggle('aktif');}
@@ -522,6 +572,118 @@ const io2 = new IntersectionObserver((entri)=>{
   entri.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('muncul'); io2.unobserve(e.target);} });
 },{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io2.observe(el));
+
+/* ===== Editor foto ===== */
+const editorModal=document.getElementById('editorFotoModal');
+const bukaEditor=document.getElementById('bukaEditorFoto');
+const tutupEditor=document.getElementById('tutupEditorFoto');
+const formEditor=document.getElementById('formEditorFoto');
+const fileFoto=document.getElementById('fileFoto');
+const lokasiFoto=document.getElementById('lokasiFoto');
+const keteranganFoto=document.getElementById('keteranganFoto');
+const pratinjauFoto=document.getElementById('pratinjauFoto');
+const statusEditor=document.getElementById('statusEditorFoto');
+const tentangUtama=document.querySelector('.foto-about .utama');
+const tentangKecil=document.querySelector('.foto-about .kecil');
+let fotoDipilih='';
+
+function bukaDialogFoto(){editorModal.classList.add('buka');document.body.style.overflow='hidden';}
+function tutupDialogFoto(){editorModal.classList.remove('buka');document.body.style.overflow='';statusEditor.textContent='';}
+bukaEditor.addEventListener('click',bukaDialogFoto);
+tutupEditor.addEventListener('click',tutupDialogFoto);
+editorModal.addEventListener('click',e=>{if(e.target===editorModal)tutupDialogFoto();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tutupDialogFoto();});
+
+fileFoto.addEventListener('change',()=>{
+  const file=fileFoto.files[0];
+  if(!file)return;
+  if(file.size>3*1024*1024){
+    fileFoto.value='';
+    fotoDipilih='';
+    pratinjauFoto.classList.remove('tampil');
+    statusEditor.textContent='Ukuran foto maksimal 3 MB.';
+    return;
+  }
+  const reader=new FileReader();
+  reader.onload=e=>{
+    fotoDipilih=e.target.result;
+    pratinjauFoto.src=fotoDipilih;
+    pratinjauFoto.classList.add('tampil');
+    statusEditor.textContent='';
+  };
+  reader.readAsDataURL(file);
+});
+
+formEditor.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!fotoDipilih){
+    statusEditor.textContent='Pilih foto terlebih dahulu.';
+    return;
+  }
+
+  try{
+    if(lokasiFoto.value==='hero'){
+      document.querySelector('.hero').style.backgroundImage=`linear-gradient(rgba(15,77,56,.78),rgba(15,77,56,.78)),url("${fotoDipilih}")`;
+      localStorage.setItem('fotoHero',fotoDipilih);
+    }else if(lokasiFoto.value==='tentangUtama'){
+      tentangUtama.src=fotoDipilih;
+      localStorage.setItem('fotoTentangUtama',fotoDipilih);
+    }else if(lokasiFoto.value==='tentangKecil'){
+      tentangKecil.src=fotoDipilih;
+      localStorage.setItem('fotoTentangKecil',fotoDipilih);
+    }else{
+      const item=document.createElement('div');
+      item.className='galeri-item reveal muncul';
+      const img=document.createElement('img');
+      img.src=fotoDipilih;
+      img.alt=keteranganFoto.value.trim()||'Foto kegiatan sekolah';
+      const caption=document.createElement('div');
+      caption.className='caption';
+      caption.textContent=keteranganFoto.value.trim()||'📷 Foto kegiatan sekolah';
+      item.append(img,caption);
+      document.querySelector('.galeri-grid').append(item);
+      const galeri=JSON.parse(localStorage.getItem('fotoGaleri')||'[]');
+      galeri.push({src:fotoDipilih,caption:caption.textContent,alt:img.alt});
+      localStorage.setItem('fotoGaleri',JSON.stringify(galeri));
+    }
+    statusEditor.textContent='Foto berhasil disimpan di browser.';
+    fileFoto.value='';
+    keteranganFoto.value='';
+    fotoDipilih='';
+    pratinjauFoto.classList.remove('tampil');
+  }catch(error){
+    statusEditor.textContent='Foto terlalu besar untuk penyimpanan browser.';
+  }
+});
+
+document.getElementById('resetFoto').addEventListener('click',()=>{
+  ['fotoHero','fotoTentangUtama','fotoTentangKecil','fotoGaleri'].forEach(k=>localStorage.removeItem(k));
+  location.reload();
+});
+
+function muatFotoTersimpan(){
+  const hero=localStorage.getItem('fotoHero');
+  if(hero)document.querySelector('.hero').style.backgroundImage=`linear-gradient(rgba(15,77,56,.78),rgba(15,77,56,.78)),url("${hero}")`;
+  const utama=localStorage.getItem('fotoTentangUtama');
+  if(utama)tentangUtama.src=utama;
+  const kecil=localStorage.getItem('fotoTentangKecil');
+  if(kecil)tentangKecil.src=kecil;
+
+  const galeri=JSON.parse(localStorage.getItem('fotoGaleri')||'[]');
+  galeri.forEach(foto=>{
+    const item=document.createElement('div');
+    item.className='galeri-item reveal muncul';
+    const img=document.createElement('img');
+    img.src=foto.src;
+    img.alt=foto.alt||'Foto kegiatan sekolah';
+    const caption=document.createElement('div');
+    caption.className='caption';
+    caption.textContent=foto.caption||'📷 Foto kegiatan sekolah';
+    item.append(img,caption);
+    document.querySelector('.galeri-grid').append(item);
+  });
+}
+muatFotoTersimpan();
 </script>
 
 </body>
